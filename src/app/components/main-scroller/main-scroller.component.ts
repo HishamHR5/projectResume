@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
 import emailjs from '@emailjs/browser';
+interface ContactForm {
+  name: string;
+  email: string;
+  message: string;
+}
 @Component({
   selector: 'app-main-scroller',
   templateUrl: './main-scroller.component.html',
@@ -11,7 +16,7 @@ export class MainScrollerComponent {
   //   'Node.js Ninja 🥷',
   //   'Cloud Enthusiast ☁',
   // ];
-  form = {
+  form: ContactForm = {
     name: '',
     email: '',
     message: '',

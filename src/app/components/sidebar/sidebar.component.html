@@ -2,40 +2,44 @@
     <div class="content">
         <div class="profile" style="padding-bottom: 10px;">
             <!-- <img src="assets/img/profile-img.jpg" alt="" class="img-fluid profile-img rounded-circle"> -->
-            <div class="img-fluid profile-img rounded-circle"></div>
+            <img src="assets/img/profile-img.jpg" alt="Profile picture of Hisham R S"
+                class="img-fluid profile-img rounded-circle" />
             <h1 class="text-light header1"><a>Hisham R S</a></h1>
             <br>
             <div class="row" style="justify-content: space-evenly;background-color: black;">
 
-                <div class="button col-4" (click)="routeToInsta()">
+                <a class="button col-4" href="https://www.instagram.com/hishamhr5/" target="_blank" rel="noopener"
+                    aria-label="Instagram">
                     <div class="button-bac">
                         <i class="fab fa-instagram"></i>
                     </div>
-                </div>
-                <div class="button col-4" (click)="routeToGit()">
+                </a>
+                <a class="button col-4" href="https://github.com/HishamHR5" target="_blank" rel="noopener"
+                    aria-label="GitHub">
                     <div class="button-bac">
                         <i class="fab fa-github"></i>
                     </div>
-                </div>
-                <div class="button col-4" (click)="routeToLI()">
+                </a>
+                <a class="button col-4" href="https://www.linkedin.com/in/hisham-rs" target="_blank" rel="noopener"
+                    aria-label="LinkedIn">
                     <div class="button-bac">
                         <i class="fab fa-linkedin"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
         <div class="sections col">
             <!-- home portfolio skilld contactme -->
-            <div id="homeS" class="section" (click)="goTohome()">
+            <div id="homeS" class="section" (click)="goTohome()" [class.active]="activeSection === 'home'">
                 <i class="fa-solid fa-house"></i> <span>Home</span>
             </div>
-            <div id="techS" class="section" (click)="goTotech()">
+            <div id="techS" class="section" (click)="goTotech()" [class.active]="activeSection === 'tech'">
                 <i class="fa-solid fa-kitchen-set"></i> <span>Tech Stack</span>
             </div>
-            <div id="portS" class="section" (click)="goToport()">
+            <div id="portS" class="section" (click)="goToport()" [class.active]="activeSection === 'port'">
                 <i class="fa-solid fa-briefcase"></i> <span>Portfolio</span>
             </div>
-            <div id="contactS" class="section" (click)="goTocontact()">
+            <div id="contactS" class="section" (click)="goTocontact()" [class.active]="activeSection === 'contact'">
                 <i class="fa-solid fa-message"></i> <span>Contact me</span>
             </div>
         </div>

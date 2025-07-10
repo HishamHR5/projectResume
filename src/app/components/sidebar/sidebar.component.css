@@ -26,7 +26,6 @@
     }
 
     .profile-img {
-        background-image: url('../../../assets/img/profile-img.jpg');
         margin: 15px auto;
         display: block;
         width: 120px;
@@ -35,15 +34,6 @@
         background-size: contain;
     }
 
-    /* visitor counter */
-    .visitor-counter {
-        background-color: rgb(2, 12, 21);
-        color: #fff;
-        bottom: 10px;
-        position: fixed;
-    }
-
-    /* icons */
     .button {
         background-color: #000000;
         text-align: center;
@@ -65,8 +55,6 @@
     .button :hover {
         background-color: #4299df;
     }
-
-    /* section tab */
 
     .sections {
         max-width: 100%;
@@ -98,11 +86,16 @@
         color: #4299df;
     }
 
-    /*Visitor*/
+    .section.active {
+        color: #4299df;
+        font-weight: bold;
+    }
+
     .visitor-counter {
         display: flex;
         gap: 10px;
         align-items: center;
+        color: white;
 
     }
 
@@ -111,7 +104,7 @@
     }
 }
 
-@media (max-width: 1024px ) {
+@media (max-width: 1024px) {
     .content {
         display: flex;
         height: 100vh;

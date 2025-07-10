@@ -1,41 +1,41 @@
 import { Component } from '@angular/core';
-import { Services } from 'src/app/services.service';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { SOCIAL_LINKS, SECTION_IDS } from '../../constants';
+interface VisitorData {
+  visitedAt: Date;
+}
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.css'],
 })
 export class SidebarComponent {
-  visitorCount: number=0;
+  visitorCount: number = 0;
+  activeSection: string = 'home';
   constructor(private firestore: AngularFirestore) {}
-  
-  async ngOnInit() {
-    await this.addVisitor();  // Just log the visit, no check
+
+  ngOnInit() {
+    this.addVisitor(); // Just log the visit, no check
     this.getVisitorCount();
+    window.addEventListener('scroll', this.onScroll.bind(this));
   }
-  
+
   async addVisitor(): Promise<void> {
-    await this.firestore.collection('visitor_counter').add({
-      visitedAt: new Date()
-    });
+    const visitor: VisitorData = {
+      visitedAt: new Date(),
+    };
+    await this.firestore.collection('visitor_counter').add(visitor);
   }
-  
+
   async getVisitorCount(): Promise<void> {
-    const snapshot = await this.firestore.collection('visitor_counter').get().toPromise();
+    const snapshot = await this.firestore
+      .collection('visitor_counter')
+      .get()
+      .toPromise();
     this.visitorCount = snapshot?.size || 0;
-    console.log(this.visitorCount)
+    console.log(this.visitorCount);
   }
-  
-  routeToInsta() {
-    window.location.href = 'https://www.instagram.com/hishamhr5/';
-  }
-  routeToLI() {
-    window.location.href = 'https://www.linkedin.com/in/hisham-rs';
-  }
-  routeToGit() {
-    window.location.href = 'https://github.com/HishamHR5';
-  }
+
   goTohome() {
     const section = document.getElementById('home');
     if (section) {
@@ -58,6 +58,19 @@ export class SidebarComponent {
     const section = document.getElementById('contact');
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  onScroll() {
+    const sectionIds = SECTION_IDS;
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 100 && rect.bottom >= 100) {
+          this.activeSection = id;
+          break;
+        }
+      }
     }
   }
 }
