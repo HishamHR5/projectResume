@@ -59,6 +59,9 @@ export class MainScrollerComponent {
   routeToSnacgo() {
     window.location.href = 'https://snacgo.com/';
   }
+  routeToTinyquiz(){
+    window.location.href = 'https://tinyquiz.ai/'
+  }
 
   sendEmail() {
     const serviceID = 'service_74dxs6s';
